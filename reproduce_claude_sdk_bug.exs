@@ -4,7 +4,7 @@
 # This script reproduces the exact Access.get(4.0, "type", nil) error
 
 Mix.install([
-  {:claude_code_sdk, path: "/home/home/p/g/n/claude_code_sdk_elixir"},
+  {:claude_code_sdk, path: Path.expand("../claude_code_sdk_elixir", __DIR__)},
   {:jason, "~> 1.4"}
 ])
 

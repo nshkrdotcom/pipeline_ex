@@ -9,7 +9,7 @@ workflow:
       claude_options:
         max_turns: 3
         allowed_tools: ["Write"]
-        cwd: "/home/home/p/g/n/deploy_testing"
+        cwd: "../deploy_testing"
         output_format: "text"
       prompt:
         - type: "static"
