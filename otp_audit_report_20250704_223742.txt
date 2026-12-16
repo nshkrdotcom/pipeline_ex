@@ -1,6 +1,6 @@
 OTP and Elixir Code Audit Report
 Generated: Fri Jul  4 22:37:42 HST 2025
-Configuration: /home/home/p/g/n/pipeline_ex/scripts/otp_audit_config.sh
+Configuration: ../pipeline_ex/scripts/otp_audit_config.sh
 Search Directories: lib test
 ========================================
 

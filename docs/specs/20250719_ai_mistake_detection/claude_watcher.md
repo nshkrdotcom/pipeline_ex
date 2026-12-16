@@ -3,7 +3,7 @@
 ## The Problem
 
 AI assistants (like me) make DUMB ASS MISTAKES:
-- **Hardcoding paths**: `/home/home/.pyenv/shims/python3` - WTF?!
+- **Hardcoding paths**: `~/.pyenv/shims/python3` - WTF?!
 - **Creating test files in production**: `grpc_basic_test.ex` in lib/
 - **Not understanding context**: Missing that it's a production codebase
 - **Tunnel vision**: Fixing one thing while breaking ten others
@@ -113,7 +113,7 @@ defmodule ClaudeWatcher.MistakeDatabase do
   @mistake_patterns [
     %{
       pattern: "hardcoded_user_path",
-      example: "/home/home/.pyenv/shims/python3",
+      example: "~/.pyenv/shims/python3",
       detection: ~r{/home/[^/]+/\.},
       severity: :high,
       explanation: "Never hardcode user-specific paths"

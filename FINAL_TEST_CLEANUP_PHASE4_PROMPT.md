@@ -14,7 +14,7 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 
 ## Required Reading
 
-**PRIMARY REFERENCE**: Read `/home/home/p/g/n/pipeline_ex/20250701_final_test_cleanup.md` for complete context
+**PRIMARY REFERENCE**: Read `../pipeline_ex/20250701_final_test_cleanup.md` for complete context
 
 **KEY ACCOMPLISHMENTS**:
 - Fixed executor pattern matching for set_variable step results (3-tuple returns)
@@ -36,8 +36,8 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 **Root Cause**: Set_variable steps with `"streaming" => %{"enabled" => true}` configuration are not generating stream metadata in their results.
 
 **Investigation Required**:
-1. Check how `set_variable` step handles streaming configuration in `/home/home/p/g/n/pipeline_ex/lib/pipeline/step/set_variable.ex`
-2. Verify if result streaming is being triggered in `/home/home/p/g/n/pipeline_ex/lib/pipeline/executor.ex` (lines 287-335)
+1. Check how `set_variable` step handles streaming configuration in `../pipeline_ex/lib/pipeline/step/set_variable.ex`
+2. Verify if result streaming is being triggered in `../pipeline_ex/lib/pipeline/executor.ex` (lines 287-335)
 3. Check if `should_stream_step_result?` and `maybe_create_result_stream` functions are working correctly
 
 **Expected Fix**: Set_variable steps should create streaming results when `streaming.enabled = true` and result size exceeds thresholds.
@@ -65,7 +65,7 @@ assert FileUtils.should_use_streaming?(large_file) == true  # FAILS
 ```
 
 **Investigation Required**:
-1. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/utils/file_utils.ex` streaming threshold logic (line 471-476)
+1. Check `../pipeline_ex/lib/pipeline/utils/file_utils.ex` streaming threshold logic (line 471-476)
 2. Verify the `@large_file_threshold` constant (line 17) - currently 100MB
 3. Check if test file creation is actually creating files large enough to trigger streaming
 
@@ -85,7 +85,7 @@ assert metrics.step_count >= 2  # FAILS: gets 0
 
 **Investigation Required**:
 1. Check if `Performance.step_started` and `Performance.step_completed` calls are properly updating step counts
-2. Verify metrics aggregation in `/home/home/p/g/n/pipeline_ex/lib/pipeline/monitoring/performance.ex`
+2. Verify metrics aggregation in `../pipeline_ex/lib/pipeline/monitoring/performance.ex`
 3. Ensure `ProcessHelper.safe_get_metrics` returns actual metrics, not just default empty values
 
 **Expected Fix**: Step execution should properly update performance metrics or metrics retrieval should return actual tracking data.
@@ -156,13 +156,13 @@ left: 0
 ## Key Implementation Files
 
 ### Primary Files to Modify:
-1. `/home/home/p/g/n/pipeline_ex/lib/pipeline/step/set_variable.ex` - Streaming configuration handling
-2. `/home/home/p/g/n/pipeline_ex/lib/pipeline/executor.ex` - Result streaming logic 
-3. `/home/home/p/g/n/pipeline_ex/lib/pipeline/utils/file_utils.ex` - Streaming threshold detection
-4. `/home/home/p/g/n/pipeline_ex/lib/pipeline/monitoring/performance.ex` - Step count tracking
+1. `../pipeline_ex/lib/pipeline/step/set_variable.ex` - Streaming configuration handling
+2. `../pipeline_ex/lib/pipeline/executor.ex` - Result streaming logic 
+3. `../pipeline_ex/lib/pipeline/utils/file_utils.ex` - Streaming threshold detection
+4. `../pipeline_ex/lib/pipeline/monitoring/performance.ex` - Step count tracking
 
 ### Test Files:
-1. `/home/home/p/g/n/pipeline_ex/test/pipeline/performance/load_test.exs` - All remaining failures
+1. `../pipeline_ex/test/pipeline/performance/load_test.exs` - All remaining failures
 
 ## Key Principles
 

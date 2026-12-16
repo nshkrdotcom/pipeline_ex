@@ -6,7 +6,7 @@ You are implementing the final cleanup of the Pipeline test infrastructure to re
 
 ## Required Reading
 
-**PRIMARY REFERENCE**: Read `/home/home/p/g/n/pipeline_ex/20250701_final_test_cleanup.md` completely for:
+**PRIMARY REFERENCE**: Read `../pipeline_ex/20250701_final_test_cleanup.md` completely for:
 - Detailed failure analysis
 - Root cause identification
 - Specific solution requirements

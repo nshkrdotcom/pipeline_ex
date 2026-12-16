@@ -13,7 +13,7 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 
 ## Required Reading
 
-**PRIMARY REFERENCE**: Read `/home/home/p/g/n/pipeline_ex/20250701_final_test_cleanup.md` for complete context
+**PRIMARY REFERENCE**: Read `../pipeline_ex/20250701_final_test_cleanup.md` for complete context
 
 **KEY ACCOMPLISHMENTS**:
 - Enhanced ProcessHelper with safe_get_metrics function
@@ -32,8 +32,8 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 **Root Cause**: The executor's loop step result handling doesn't handle the new set_variable step result format properly.
 
 **Investigation Required**:
-1. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/executor.ex` for pattern matching on step results
-2. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/step/loop.ex` result processing
+1. Check `../pipeline_ex/lib/pipeline/executor.ex` for pattern matching on step results
+2. Check `../pipeline_ex/lib/pipeline/step/loop.ex` result processing
 3. Ensure set_variable step results are handled consistently with other step types
 
 **Expected Fix**: Update pattern matching to handle the new set_variable result format with scope, variable_count, and variables_set fields.
@@ -42,12 +42,12 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 
 #### Task 2.1: Fix Workspace Path Resolution  
 **Files**: `test/pipeline/performance/load_test.exs:136` (File streaming operations)
-**Problem**: Looking for files in `/home/home/p/g/n/pipeline_ex/workspace/test/tmp/performance/large_test.txt` but test creates them in `/home/home/p/g/n/pipeline_ex/test/tmp/performance/large_test.txt`
+**Problem**: Looking for files in `../pipeline_ex/workspace/test/tmp/performance/large_test.txt` but test creates them in `../pipeline_ex/test/tmp/performance/large_test.txt`
 
 **Root Cause**: File operations are prepending a "workspace/" directory that doesn't exist in test environment.
 
 **Investigation Required**:
-1. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/step/file_ops.ex` for path resolution logic
+1. Check `../pipeline_ex/lib/pipeline/step/file_ops.ex` for path resolution logic
 2. Check if there's a workspace configuration being applied during tests
 3. Verify test output directory vs runtime working directory handling
 
@@ -58,7 +58,7 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 **Problem**: `FileUtils.should_use_streaming?(large_file)` returns `false` but test expects `true`
 
 **Investigation Required**:
-1. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/utils/file_utils.ex` streaming threshold logic
+1. Check `../pipeline_ex/lib/pipeline/utils/file_utils.ex` streaming threshold logic
 2. Verify file size calculation vs streaming thresholds
 3. Check if test file size meets the streaming threshold
 
@@ -95,7 +95,7 @@ You are implementing the final phase of test infrastructure cleanup for the Pipe
 **Problem**: Even after fixing direct variable access, some data_transform steps can't resolve input sources
 
 **Investigation Required**:
-1. Check `/home/home/p/g/n/pipeline_ex/lib/pipeline/step/data_transform.ex` input resolution logic
+1. Check `../pipeline_ex/lib/pipeline/step/data_transform.ex` input resolution logic
 2. Verify consistency between loop data_source and data_transform input_source resolution
 3. Ensure Variable Engine integration works for both step types
 

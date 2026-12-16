@@ -12,7 +12,7 @@ You are implementing the final 8 test failures cleanup for the Pipeline system. 
 
 ## Required Reading
 
-**PRIMARY REFERENCE**: Read `/home/home/p/g/n/pipeline_ex/20250701_final_test_cleanup.md` for complete context
+**PRIMARY REFERENCE**: Read `../pipeline_ex/20250701_final_test_cleanup.md` for complete context
 
 **KEY FILES IMPLEMENTED**:
 - `test/support/process_helper.ex` - Process management utilities
@@ -81,7 +81,7 @@ end
 
 #### Task 2.2: Fix Missing Test Data
 **File**: `test/pipeline/performance/load_test.exs:134`
-**Problem**: `Source file does not exist: /home/home/p/g/n/pipeline_ex/workspace/test/tmp/performance/large_test.txt`
+**Problem**: `Source file does not exist: ../pipeline_ex/workspace/test/tmp/performance/large_test.txt`
 
 **Required Fix**:
 1. Create test data directory and file in test setup
@@ -147,13 +147,13 @@ end
    ```elixir
    # Add to test setup:
    setup do
-     large_file_path = "/home/home/p/g/n/pipeline_ex/workspace/test/tmp/performance/large_test.txt"
+     large_file_path = "../pipeline_ex/workspace/test/tmp/performance/large_test.txt"
      File.mkdir_p!(Path.dirname(large_file_path))
      
      # Create 10MB test file
      File.write!(large_file_path, String.duplicate("test data\n", 1_000_000))
      
-     on_exit(fn -> File.rm_rf!("/home/home/p/g/n/pipeline_ex/workspace/test/tmp/") end)
+     on_exit(fn -> File.rm_rf!("../pipeline_ex/workspace/test/tmp/") end)
    end
    ```
 
